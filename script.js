@@ -53,8 +53,11 @@ function updateNavbarAuth() {
     const navLinksContainer = document.querySelector('.nav-links');
     if (!navLinksContainer) return;
 
-    // Find the login link
-    const authLinks = Array.from(navLinksContainer.querySelectorAll('a')).filter(a => a.getAttribute('href') === 'auth.html');
+    // Find the login link (more robust matching)
+    const authLinks = Array.from(navLinksContainer.querySelectorAll('a')).filter(a => {
+        const href = a.getAttribute('href') || '';
+        return href.includes('auth.html') || a.textContent.trim().toLowerCase() === 'login';
+    });
     
     if (sessionStr) {
         const session = JSON.parse(sessionStr);
@@ -64,10 +67,12 @@ function updateNavbarAuth() {
             link.textContent = 'Logout';
             link.href = '#';
             link.classList.add('auth-logout-link');
-            link.addEventListener('click', (e) => {
+            
+            // Re-add event listener after clearing old ones
+            link.onclick = (e) => {
                 e.preventDefault();
                 logout();
-            });
+            };
 
             // Add Admin link if user is admin
             if (session.role === 'admin' && !document.querySelector('.nav-admin-link')) {
@@ -84,9 +89,10 @@ function updateNavbarAuth() {
             link.textContent = 'Login';
             link.href = 'auth.html';
             link.classList.remove('auth-logout-link');
+            link.onclick = null;
         });
-        const adminLink = document.querySelector('.nav-admin-link');
-        if (adminLink) adminLink.remove();
+        const adminLinks = document.querySelectorAll('.nav-admin-link');
+        adminLinks.forEach(l => l.remove());
     }
 }
 
