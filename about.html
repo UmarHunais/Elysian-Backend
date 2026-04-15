@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Elysian Journeys</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero { height: 60vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; background: linear-gradient(135deg, rgba(10, 22, 40, 0.8), rgba(10, 22, 40, 0.6)), url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021') center/cover; }
+        .story-section { padding: 6rem 0; }
+        .story-content { max-width: 900px; margin: 0 auto; text-align: center; }
+        .story-text { font-size: 1.2rem; line-height: 2; color: var(--color-text-light); margin-bottom: 2rem; }
+        .timeline-section { padding: 6rem 0; background: var(--color-bg-alt); }
+        .timeline { max-width: 1000px; margin: 0 auto; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: 2px; background: var(--color-border); }
+        .timeline-item { display: flex; margin-bottom: 4rem; position: relative; }
+        .timeline-item:nth-child(odd) { flex-direction: row; }
+        .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+        .timeline-content { width: 45%; padding: 2rem; background: white; border-radius: 15px; box-shadow: var(--shadow-md); }
+        .timeline-year { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--color-secondary); margin-bottom: 1rem; }
+        .timeline-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .timeline-description { color: var(--color-text-light); }
+        .timeline-dot { position: absolute; left: 50%; transform: translateX(-50%); top: 2rem; width: 20px; height: 20px; background: var(--color-secondary); border-radius: 50%; border: 4px solid white; box-shadow: var(--shadow-sm); }
+        .team-section { padding: 6rem 0; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; }
+        .team-member { text-align: center; }
+        .team-photo { width: 200px; height: 200px; margin: 0 auto 1.5rem; border-radius: 50%; overflow: hidden; border: 4px solid var(--color-secondary); }
+        .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .team-name { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .team-role { color: var(--color-secondary); font-family: var(--font-sans); font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; }
+        @media (max-width: 768px) {
+            .timeline::before { left: 0; }
+            .timeline-item { flex-direction: column !important; }
+            .timeline-content { width: 100%; margin-left: 2rem; }
+            .timeline-dot { left: 0; transform: translateX(-50%); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav scrolled" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="index.html">ELYSIAN</a></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="destinations.html" class="nav-link">Destinations</a>
+                <a href="tours.html" class="nav-link">Tours</a>
+                <a href="about.html" class="nav-link active">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="auth.html" class="nav-link">Login</a>
+                <a href="booking.html" class="nav-link nav-cta">Book Now</a>
+            </div>
+            <div class="nav-utilities">
+                <div class="currency-selector">
+                    <select id="currencySelect">
+                        <option value="USD">USD $</option>
+                        <option value="EUR">EUR €</option>
+                        <option value="GBP">GBP £</option>
+                        <option value="LKR">LKR ₨</option>
+                    </select>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span class="section-subtitle">Our Story</span>
+            <h1 class="section-title" style="color: white; margin-bottom: 0;">About Elysian</h1>
+        </div>
+    </section>
+
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <h2 class="section-title">Crafting Extraordinary Journeys Since 1999</h2>
+                <p class="story-text">Elysian Journeys was born from a simple belief: travel should be transformative, not transactional. For over two decades, we've been curating bespoke experiences that transcend the ordinary, connecting discerning travelers with the world's most captivating destinations.</p>
+                <p class="story-text">Our philosophy is rooted in authenticity, luxury, and personalization. We don't just book trips—we design journeys that resonate with your soul, crafted by our team of expert travel designers who have explored every corner of the globe.</p>
+                <p class="story-text">From private villa retreats in Santorini to exclusive wildlife safaris in Africa, every experience is meticulously tailored to exceed your expectations. Welcome to a new era of luxury travel.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Journey</span>
+                <h2 class="section-title">Milestones</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1999</div>
+                        <h3 class="timeline-title">The Beginning</h3>
+                        <p class="timeline-description">Founded in New York with a vision to redefine luxury travel</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2005</div>
+                        <h3 class="timeline-title">Global Expansion</h3>
+                        <p class="timeline-description">Opened offices in London and Dubai, serving travelers worldwide</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012</div>
+                        <h3 class="timeline-title">Award Recognition</h3>
+                        <p class="timeline-description">Received World's Best Luxury Travel Agency award</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3 class="timeline-title">Digital Innovation</h3>
+                        <p class="timeline-description">Launched virtual travel experiences and 24/7 concierge services</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Meet Our Experts</span>
+                <h2 class="section-title">Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="https://i.pravatar.cc/400?img=12" alt="Alexander Pierce">
+                    </div>
+                    <h3 class="team-name">Alexander Pierce</h3>
+                    <p class="team-role">Founder & CEO</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="https://i.pravatar.cc/400?img=5" alt="Sophia Winters">
+                    </div>
+                    <h3 class="team-name">Sophia Winters</h3>
+                    <p class="team-role">Head of Travel Design</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="https://i.pravatar.cc/400?img=33" alt="James Chen">
+                    </div>
+                    <h3 class="team-name">James Chen</h3>
+                    <p class="team-role">Asia Specialist</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-photo">
+                        <img src="https://i.pravatar.cc/400?img=9" alt="Isabella Martinez">
+                    </div>
+                    <h3 class="team-name">Isabella Martinez</h3>
+                    <p class="team-role">European Destinations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="footer-logo">ELYSIAN</h3>
+                    <p class="footer-tagline">Luxury travel beyond imagination</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="supabase-config.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

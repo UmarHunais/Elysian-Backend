@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up - Elysian Journeys</title>
+    <meta name="description" content="Login or create an account with Elysian Journeys to manage your luxury travel bookings.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page-body">
+
+    <!-- Background Hero Image -->
+    <div class="auth-hero">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070" alt="Luxury Travel">
+        <div class="auth-hero-overlay"></div>
+    </div>
+
+    <!-- Public Navbar -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">ELYSIAN</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="destinations.html" class="nav-link">Destinations</a>
+                <a href="tours.html" class="nav-link">Tours</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="auth.html" class="nav-link active">Login</a>
+                <a href="booking.html" class="nav-link nav-cta">Book Now</a>
+            </div>
+            <div class="nav-utilities">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Wrapper -->
+    <div class="auth-wrapper">
+        <div class="auth-card">
+
+            <!-- Logo -->
+            <div class="auth-logo">
+                <a href="index.html">ELYSIAN</a>
+                <p>Luxury Travel & Journeys</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs" role="tablist">
+                <button class="auth-tab-btn active" id="tabLogin" role="tab" aria-selected="true" onclick="switchTab('login')">Login</button>
+                <button class="auth-tab-btn" id="tabSignup" role="tab" aria-selected="false" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- ===== LOGIN PANEL ===== -->
+            <div class="auth-form-panel active" id="panelLogin" role="tabpanel">
+                <h2 class="auth-form-title">Welcome Back</h2>
+                <p class="auth-form-subtitle">Sign in to your Elysian account</p>
+
+                <div class="auth-error-banner" id="loginError"></div>
+
+                <form id="loginForm" novalidate>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="auth-input" placeholder="you@example.com" autocomplete="email">
+                        <span class="auth-field-error" id="loginEmailError">Please enter a valid email address.</span>
+                    </div>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="auth-input" placeholder="••••••••" autocomplete="current-password">
+                        <span class="auth-field-error" id="loginPasswordError">Password is required.</span>
+                    </div>
+                    <button type="submit" class="auth-submit-btn" id="loginBtn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- ===== SIGN UP PANEL ===== -->
+            <div class="auth-form-panel" id="panelSignup" role="tabpanel">
+                <h2 class="auth-form-title">Create Account</h2>
+                <p class="auth-form-subtitle">Join Elysian for exclusive travel experiences</p>
+
+                <div class="auth-error-banner" id="signupError"></div>
+
+                <form id="signupForm" novalidate>
+                    <div class="auth-form-row">
+                        <div class="auth-form-group">
+                            <label class="auth-label" for="signupFirstName">First Name</label>
+                            <input type="text" id="signupFirstName" class="auth-input" placeholder="John" autocomplete="given-name">
+                            <span class="auth-field-error" id="signupFirstNameError">First name is required.</span>
+                        </div>
+                        <div class="auth-form-group">
+                            <label class="auth-label" for="signupLastName">Last Name</label>
+                            <input type="text" id="signupLastName" class="auth-input" placeholder="Doe" autocomplete="family-name">
+                            <span class="auth-field-error" id="signupLastNameError">Last name is required.</span>
+                        </div>
+                    </div>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" class="auth-input" placeholder="you@example.com" autocomplete="email">
+                        <span class="auth-field-error" id="signupEmailError">Please enter a valid email address.</span>
+                    </div>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="signupPhone">Phone Number</label>
+                        <input type="tel" id="signupPhone" class="auth-input" placeholder="+1 (234) 567-890" autocomplete="tel">
+                        <span class="auth-field-error" id="signupPhoneError">Phone number is required.</span>
+                    </div>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" class="auth-input" placeholder="Min. 8 characters" autocomplete="new-password">
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                            <span class="strength-text" id="strengthText">Too weak</span>
+                        </div>
+                        <span class="auth-field-error" id="signupPasswordError">Password must be at least 8 characters.</span>
+                    </div>
+                    <div class="auth-form-group">
+                        <label class="auth-label" for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" class="auth-input" placeholder="Re-enter password" autocomplete="new-password">
+                        <span class="auth-field-error" id="signupConfirmPasswordError">Passwords do not match.</span>
+                    </div>
+                    <button type="submit" class="auth-submit-btn" id="signupBtn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-loader"></span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- bcryptjs CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+    <!-- Supabase config (module) -->
+    <script type="module">
+        import { supabaseClient } from './supabase-config.js';
+
+        // bcryptjs namespace from CDN
+        const bcrypt = window.dcodeIO ? window.dcodeIO.bcrypt : null;
+
+
+        // ===== TAB SWITCHER =====
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirectParam = urlParams.get('redirect');
+
+        window.switchTab = function(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('tabLogin').classList.toggle('active', isLogin);
+            document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+            document.getElementById('panelLogin').classList.toggle('active', isLogin);
+            document.getElementById('panelSignup').classList.toggle('active', !isLogin);
+            clearErrors();
+        };
+
+        function clearErrors() {
+            document.querySelectorAll('.auth-field-error').forEach(e => e.classList.remove('visible'));
+            document.querySelectorAll('.auth-input').forEach(i => i.classList.remove('error'));
+            document.querySelectorAll('.auth-error-banner').forEach(b => b.classList.remove('visible'));
+        }
+
+        function showFieldError(inputId, errorId, message) {
+            const inp = document.getElementById(inputId);
+            const err = document.getElementById(errorId);
+            if (inp) inp.classList.add('error');
+            if (err) { err.textContent = message; err.classList.add('visible'); }
+        }
+
+        function showBanner(bannerId, message) {
+            const b = document.getElementById(bannerId);
+            if (b) { b.textContent = message; b.classList.add('visible'); }
+        }
+
+        function setLoading(btnId, loading) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            btn.disabled = loading;
+            btn.classList.toggle('loading', loading);
+        }
+
+        // ===== PASSWORD STRENGTH =====
+        document.getElementById('signupPassword').addEventListener('input', function() {
+            const val = this.value;
+            const strengthWrap = document.getElementById('passwordStrength');
+            const fill = document.getElementById('strengthFill');
+            const text = document.getElementById('strengthText');
+            if (!val) { strengthWrap.classList.remove('visible'); return; }
+            strengthWrap.classList.add('visible');
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const levels = [
+                { pct: '25%', color: '#ef4444', label: 'Too weak' },
+                { pct: '50%', color: '#f59e0b', label: 'Weak' },
+                { pct: '75%', color: '#3b82f6', label: 'Good' },
+                { pct: '100%', color: '#10b981', label: 'Strong' },
+            ];
+            const lvl = levels[score - 1] || levels[0];
+            fill.style.width = lvl.pct;
+            fill.style.background = lvl.color;
+            text.textContent = lvl.label;
+            text.style.color = lvl.color;
+        });
+
+        // ===== LOGIN FORM =====
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearErrors();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            let valid = true;
+
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showFieldError('loginEmail', 'loginEmailError', 'Please enter a valid email address.');
+                valid = false;
+            }
+            if (!password) {
+                showFieldError('loginPassword', 'loginPasswordError', 'Password is required.');
+                valid = false;
+            }
+            if (!valid) return;
+
+            setLoading('loginBtn', true);
+            try {
+                // Fetch user from Supabase
+                const { data, error } = await supabaseClient
+                    .from('users')
+                    .select('id, email, password_hash, full_name, role')
+                    .eq('email', email.toLowerCase())
+                    .single();
+
+                if (error || !data) {
+                    showBanner('loginError', 'Invalid email or password. Please try again.');
+                    setLoading('loginBtn', false);
+                    return;
+                }
+
+                // Verify password with bcrypt (Sync version for browser library compatibility)
+                if (!bcrypt) {
+                    showBanner('loginError', 'Security module failed to load. Please refresh.');
+                    setLoading('loginBtn', false);
+                    return;
+                }
+                
+                const match = bcrypt.compareSync(password, data.password_hash);
+                if (!match) {
+                    showBanner('loginError', 'Invalid email or password. Please try again.');
+                    setLoading('loginBtn', false);
+                    return;
+                }
+
+                // Store session
+                const session = {
+                    userId: data.id,
+                    email: data.email,
+                    fullName: data.full_name,
+                    role: data.role
+                };
+                localStorage.setItem('elysianSession', JSON.stringify(session));
+
+                // Redirect
+                if (redirectParam) {
+                    window.location.href = redirectParam;
+                } else if (data.role === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+
+            } catch (err) {
+                showBanner('loginError', 'An error occurred. Please try again.');
+                setLoading('loginBtn', false);
+            }
+        });
+
+        // ===== SIGN UP FORM =====
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearErrors();
+
+            const firstName = document.getElementById('signupFirstName').value.trim();
+            const lastName  = document.getElementById('signupLastName').value.trim();
+            const email     = document.getElementById('signupEmail').value.trim();
+            const phone     = document.getElementById('signupPhone').value.trim();
+            const password  = document.getElementById('signupPassword').value;
+            const confirm   = document.getElementById('signupConfirmPassword').value;
+            let valid = true;
+
+            if (!firstName) { showFieldError('signupFirstName','signupFirstNameError','First name is required.'); valid = false; }
+            if (!lastName)  { showFieldError('signupLastName','signupLastNameError','Last name is required.'); valid = false; }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('signupEmail','signupEmailError','Please enter a valid email address.'); valid = false; }
+            if (!phone)     { showFieldError('signupPhone','signupPhoneError','Phone number is required.'); valid = false; }
+            if (!password || password.length < 8) { showFieldError('signupPassword','signupPasswordError','Password must be at least 8 characters.'); valid = false; }
+            if (password !== confirm) { showFieldError('signupConfirmPassword','signupConfirmPasswordError','Passwords do not match.'); valid = false; }
+            if (!valid) return;
+
+            setLoading('signupBtn', true);
+            try {
+                // Hash password with bcrypt (Sync version for browser library)
+                if (!bcrypt) {
+                    showBanner('signupError', 'Security module failed to load. Please refresh.');
+                    setLoading('signupBtn', false);
+                    return;
+                }
+                const hash = bcrypt.hashSync(password, 12);
+                const fullName = `${firstName} ${lastName}`;
+
+                const { error } = await supabaseClient
+                    .from('users')
+                    .insert({
+                        email: email.toLowerCase(),
+                        password_hash: hash,
+                        full_name: fullName,
+                        phone: phone,
+                        role: 'customer'
+                    });
+
+                if (error) {
+                    if (error.code === '23505') {
+                        showFieldError('signupEmail', 'signupEmailError', 'An account with this email already exists.');
+                    } else {
+                        showBanner('signupError', 'Registration failed. Please try again.');
+                    }
+                    setLoading('signupBtn', false);
+                    return;
+                }
+
+                // Auto-login after signup
+                const { data: newUser } = await supabaseClient
+                    .from('users')
+                    .select('id, email, full_name, role')
+                    .eq('email', email.toLowerCase())
+                    .single();
+
+                if (newUser) {
+                    localStorage.setItem('elysianSession', JSON.stringify({
+                        userId: newUser.id,
+                        email: newUser.email,
+                        fullName: newUser.full_name,
+                        role: newUser.role
+                    }));
+                }
+                    }));
+                }
+                
+                if (redirectParam) {
+                    window.location.href = redirectParam;
+                } else {
+                    window.location.href = 'index.html';
+                }
+
+            } catch (err) {
+                showBanner('signupError', 'An error occurred. Please try again.');
+                setLoading('signupBtn', false);
+            }
+        });
+
+        // ===== NAV SCROLL FX =====
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile menu
+        const toggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (toggle && navLinks) {
+            toggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                toggle.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

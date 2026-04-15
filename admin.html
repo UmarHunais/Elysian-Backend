@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Elysian Journeys</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-logo">ELYSIAN</span>
+        <div class="sidebar-subtitle">Admin Panel</div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <button class="nav-item active" id="nav-overview" onclick="showSection('overview')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Dashboard Overview
+        </button>
+        <button class="nav-item" id="nav-bookings" onclick="showSection('bookings')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            All Bookings
+        </button>
+        <button class="nav-item" id="nav-messages" onclick="showSection('messages')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact Messages
+        </button>
+        <button class="nav-item" id="nav-subscribers" onclick="showSection('subscribers')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            Newsletter Subscribers
+        </button>
+        <div class="nav-divider"></div>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="admin-user-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div>
+                <div class="admin-name" id="adminName">Admin</div>
+                <div class="admin-role-tag">Administrator</div>
+            </div>
+        </div>
+        <button class="logout-btn" onclick="adminLogout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+        </button>
+    </div>
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleSidebar()">
+                <span></span><span></span><span></span>
+            </button>
+            <div>
+                <div class="topbar-title">Elysian Admin Panel</div>
+                <div class="topbar-section-name" id="topbarSectionName">Dashboard Overview</div>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <span id="adminTopName"></span>
+            <span class="topbar-time" id="adminClock"></span>
+        </div>
+    </header>
+
+    <div class="admin-content">
+
+        <!-- ===== SECTION: OVERVIEW ===== -->
+        <section class="admin-section active" id="section-overview">
+            <div class="section-title-block">
+                <div>
+                    <div class="section-heading">Dashboard Overview</div>
+                    <div class="section-sub">Welcome back — here's what's happening today.</div>
+                </div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid" id="statsGrid">
+                <div class="loading-spinner"><div class="spinner"></div> Loading stats…</div>
+            </div>
+
+            <!-- Recent Bookings -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <span class="admin-card-title">Recent Bookings</span>
+                    <button class="btn-admin btn-admin-ghost" onclick="showSection('bookings')">View All</button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table id="recentBookingsTable">
+                        <thead>
+                            <tr>
+                                <th>Booking Ref</th>
+                                <th>Guest Name</th>
+                                <th>Tour</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Guests</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentBookingsTbody">
+                            <tr><td colspan="8"><div class="loading-spinner"><div class="spinner"></div> Loading…</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Messages -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <span class="admin-card-title">Recent Unread Messages</span>
+                    <button class="btn-admin btn-admin-ghost" onclick="showSection('messages')">View All</button>
+                </div>
+                <div class="admin-table-wrap">
+                    <table id="recentMessagesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentMessagesTbody">
+                            <tr><td colspan="5"><div class="loading-spinner"><div class="spinner"></div> Loading…</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION: ALL BOOKINGS ===== -->
+        <section class="admin-section" id="section-bookings">
+            <div class="section-title-block">
+                <div>
+                    <div class="section-heading">All Bookings</div>
+                    <div class="section-sub">Manage and update all customer bookings.</div>
+                </div>
+                <div class="search-wrap">
+                    <input type="text" class="admin-search" id="bookingSearch" placeholder="Search ref, name, email…" oninput="filterBookings(this.value)">
+                </div>
+            </div>
+            <div class="admin-card">
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking Ref</th>
+                                <th>Guest Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Tour</th>
+                                <th>Destination</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Adults</th>
+                                <th>Children</th>
+                                <th>Total</th>
+                                <th>Currency</th>
+                                <th>Status</th>
+                                <th>Booked At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allBookingsTbody">
+                            <tr><td colspan="14"><div class="loading-spinner"><div class="spinner"></div> Loading bookings…</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION: CONTACT MESSAGES ===== -->
+        <section class="admin-section" id="section-messages">
+            <div class="section-title-block">
+                <div>
+                    <div class="section-heading">Contact Messages</div>
+                    <div class="section-sub">All customer enquiries and messages.</div>
+                </div>
+            </div>
+            <div class="admin-card">
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allMessagesTbody">
+                            <tr><td colspan="7"><div class="loading-spinner"><div class="spinner"></div> Loading messages…</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SECTION: NEWSLETTER ===== -->
+        <section class="admin-section" id="section-subscribers">
+            <div class="section-title-block">
+                <div>
+                    <div class="section-heading">Newsletter Subscribers</div>
+                    <div class="section-sub">All email subscribers to Elysian updates.</div>
+                </div>
+                <div class="subscriber-count-badge" id="subscriberCountBadge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    <span id="subscriberTotalText">Loading…</span>
+                </div>
+            </div>
+            <div class="admin-card">
+                <div class="admin-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Email Address</th>
+                                <th>Subscribed At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribersTbody">
+                            <tr><td colspan="3"><div class="loading-spinner"><div class="spinner"></div> Loading subscribers…</div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div><!-- /admin-content -->
+</main>
+
+<script type="module">
+import { supabaseClient } from './supabase-config.js';
+
+// ===== AUTH GUARD =====
+const session = JSON.parse(localStorage.getItem('elysianSession') || 'null');
+if (!session || session.role !== 'admin') {
+    window.location.href = 'auth.html';
+}
+
+// Set admin name
+document.getElementById('adminName').textContent = session?.fullName || 'Admin';
+document.getElementById('adminTopName').textContent = session?.fullName || 'Admin';
+document.getElementById('adminAvatar').textContent = (session?.fullName || 'A')[0].toUpperCase();
+
+// ===== CLOCK =====
+function updateClock() {
+    const now = new Date();
+    document.getElementById('adminClock').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+}
+updateClock();
+setInterval(updateClock, 30000);
+
+// ===== SECTION NAV =====
+window.showSection = function(name) {
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+    const labels = { overview: 'Dashboard Overview', bookings: 'All Bookings', messages: 'Contact Messages', subscribers: 'Newsletter Subscribers' };
+    document.getElementById('topbarSectionName').textContent = labels[name] || '';
+    closeSidebar();
+};
+
+// ===== SIDEBAR MOBILE =====
+window.toggleSidebar = function() {
+    document.getElementById('adminSidebar').classList.toggle('open');
+    document.getElementById('sidebarOverlay').classList.toggle('visible');
+};
+window.closeSidebar = function() {
+    document.getElementById('adminSidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('visible');
+};
+
+// ===== LOGOUT =====
+window.adminLogout = function() {
+    localStorage.removeItem('elysianSession');
+    window.location.href = 'auth.html';
+};
+
+// ===== HELPERS =====
+function fmt(val) { return val ?? '-'; }
+function fmtDate(d) { if (!d) return '-'; return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function fmtDateTime(d) { if (!d) return '-'; return new Date(d).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function fmtCurrency(amount, currency) {
+    const sym = { USD:'$', EUR:'€', GBP:'£', LKR:'₨' };
+    return (sym[currency] || '') + (Math.round(amount || 0)).toLocaleString();
+}
+function statusBadge(status) {
+    const map = { confirmed:'badge-confirmed', pending:'badge-pending', cancelled:'badge-cancelled', unread:'badge-unread', read:'badge-read' };
+    return `<span class="status-badge ${map[status] || ''}">${status || 'unknown'}</span>`;
+}
+
+// ===== LOAD OVERVIEW =====
+async function loadOverview() {
+    const [bookingsRes, messagesRes, subscribersRes] = await Promise.all([
+        supabaseClient.from('bookings').select('total_price, currency, created_at, status'),
+        supabaseClient.from('contact_messages').select('id, status'),
+        supabaseClient.from('newsletter_subscribers').select('id', { count: 'exact', head: true })
+    ]);
+
+    const bookings = bookingsRes.data || [];
+    const messages = messagesRes.data || [];
+    const subCount = subscribersRes.count || 0;
+    const revenue = bookings.reduce((s, b) => s + (b.total_price || 0), 0);
+    const unread = messages.filter(m => m.status === 'unread').length;
+
+    document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-card">
+            <div class="stat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+            <div class="stat-body"><div class="stat-number">${bookings.length}</div><div class="stat-label">Total Bookings</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+            <div class="stat-body"><div class="stat-number">$${Math.round(revenue).toLocaleString()}</div><div class="stat-label">Total Revenue</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div class="stat-body"><div class="stat-number">${unread}</div><div class="stat-label">New Messages</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div class="stat-body"><div class="stat-number">${subCount}</div><div class="stat-label">Subscribers</div></div>
+        </div>
+    `;
+}
+
+// ===== LOAD RECENT BOOKINGS (Overview) =====
+async function loadRecentBookings() {
+    const { data } = await supabaseClient
+        .from('bookings')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(5);
+
+    const tbody = document.getElementById('recentBookingsTbody');
+    if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state">No bookings yet.</div></td></tr>'; return; }
+    tbody.innerHTML = data.map(b => `
+        <tr>
+            <td><strong>${fmt(b.booking_ref)}</strong></td>
+            <td>${fmt(b.first_name)} ${fmt(b.last_name)}</td>
+            <td>${fmt(b.tour_name)}</td>
+            <td>${fmtDate(b.check_in)}</td>
+            <td>${fmtDate(b.check_out)}</td>
+            <td>${(b.adults||0)+(b.children||0)+(b.infants||0)}</td>
+            <td>${fmtCurrency(b.total_price, b.currency)}</td>
+            <td>${statusBadge(b.status)}</td>
+        </tr>
+    `).join('');
+}
+
+// ===== LOAD RECENT MESSAGES (Overview) =====
+async function loadRecentMessages() {
+    const { data } = await supabaseClient
+        .from('contact_messages')
+        .select('*')
+        .eq('status', 'unread')
+        .order('created_at', { ascending: false })
+        .limit(5);
+
+    const tbody = document.getElementById('recentMessagesTbody');
+    if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">No unread messages.</div></td></tr>'; return; }
+    tbody.innerHTML = data.map(m => `
+        <tr class="unread">
+            <td>${fmt(m.first_name)} ${fmt(m.last_name)}</td>
+            <td class="td-muted">${fmt(m.email)}</td>
+            <td>${fmt(m.subject)}</td>
+            <td class="td-muted">${fmtDate(m.created_at)}</td>
+            <td><button class="btn-mark-read" onclick="markRead('${m.id}', this)">Mark Read</button></td>
+        </tr>
+    `).join('');
+}
+
+// ===== LOAD ALL BOOKINGS =====
+let allBookingsData = [];
+async function loadAllBookings() {
+    const { data } = await supabaseClient
+        .from('bookings')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    allBookingsData = data || [];
+    renderBookingsTable(allBookingsData);
+}
+
+function renderBookingsTable(rows) {
+    const tbody = document.getElementById('allBookingsTbody');
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="14"><div class="empty-state">No bookings found.</div></td></tr>'; return; }
+    tbody.innerHTML = rows.map(b => `
+        <tr>
+            <td><strong>${fmt(b.booking_ref)}</strong></td>
+            <td>${fmt(b.first_name)} ${fmt(b.last_name)}</td>
+            <td class="td-muted">${fmt(b.email)}</td>
+            <td class="td-muted">${fmt(b.phone)}</td>
+            <td>${fmt(b.tour_name)}</td>
+            <td>${fmt(b.destination)}</td>
+            <td>${fmtDate(b.check_in)}</td>
+            <td>${fmtDate(b.check_out)}</td>
+            <td>${b.adults ?? '-'}</td>
+            <td>${b.children ?? '-'}</td>
+            <td>${fmtCurrency(b.total_price, b.currency)}</td>
+            <td>${fmt(b.currency)}</td>
+            <td>
+                <select class="status-select" data-id="${b.id}" onchange="updateBookingStatus('${b.id}', this.value)">
+                    <option value="confirmed" ${b.status==='confirmed'?'selected':''}>Confirmed</option>
+                    <option value="pending"   ${b.status==='pending'?'selected':''}>Pending</option>
+                    <option value="cancelled" ${b.status==='cancelled'?'selected':''}>Cancelled</option>
+                </select>
+            </td>
+            <td class="td-muted">${fmtDateTime(b.created_at)}</td>
+        </tr>
+    `).join('');
+}
+
+window.filterBookings = function(query) {
+    const q = query.toLowerCase();
+    const filtered = allBookingsData.filter(b =>
+        (b.booking_ref||'').toLowerCase().includes(q) ||
+        (b.first_name||'').toLowerCase().includes(q) ||
+        (b.last_name||'').toLowerCase().includes(q) ||
+        (b.email||'').toLowerCase().includes(q)
+    );
+    renderBookingsTable(filtered);
+};
+
+window.updateBookingStatus = async function(id, status) {
+    await supabaseClient.from('bookings').update({ status }).eq('id', id);
+};
+
+// ===== LOAD ALL MESSAGES =====
+async function loadAllMessages() {
+    const { data } = await supabaseClient
+        .from('contact_messages')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    const tbody = document.getElementById('allMessagesTbody');
+    if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">No messages yet.</div></td></tr>'; return; }
+    tbody.innerHTML = data.map(m => `
+        <tr class="${m.status==='unread'?'unread':''}">
+            <td>${fmt(m.first_name)} ${fmt(m.last_name)}</td>
+            <td class="td-muted">${fmt(m.email)}</td>
+            <td>${fmt(m.subject)}</td>
+            <td>
+                <span class="msg-short" onclick="this.style.display='none';this.nextElementSibling.style.display='inline'">${(m.message||'').substring(0,60)}${m.message && m.message.length>60?'… <em style="color:#c9a961;font-size:0.75rem">show more</em>':''}</span>
+                <span class="msg-full" onclick="this.style.display='none';this.previousElementSibling.style.display='inline'">${fmt(m.message)}</span>
+            </td>
+            <td class="td-muted">${fmtDate(m.created_at)}</td>
+            <td>${statusBadge(m.status)}</td>
+            <td>${m.status==='unread'?`<button class="btn-mark-read" onclick="markRead('${m.id}', this)">Mark Read</button>`:`<span style="color:#9ca3af;font-size:0.78rem">Read</span>`}</td>
+        </tr>
+    `).join('');
+}
+
+window.markRead = async function(id, btn) {
+    btn.disabled = true;
+    btn.textContent = 'Updating…';
+    const { error } = await supabaseClient.from('contact_messages').update({ status: 'read' }).eq('id', id);
+    if (!error) {
+        btn.closest('tr').classList.remove('unread');
+        const statusCell = btn.closest('tr').children[5];
+        if (statusCell) statusCell.innerHTML = statusBadge('read');
+        btn.closest('td').innerHTML = '<span style="color:#9ca3af;font-size:0.78rem">Read</span>';
+    } else {
+        btn.disabled = false;
+        btn.textContent = 'Mark Read';
+    }
+};
+
+// ===== LOAD SUBSCRIBERS =====
+async function loadSubscribers() {
+    const { data, count } = await supabaseClient
+        .from('newsletter_subscribers')
+        .select('*', { count: 'exact' })
+        .order('subscribed_at', { ascending: false });
+
+    document.getElementById('subscriberTotalText').textContent = `${count || 0} Total Subscribers`;
+
+    const tbody = document.getElementById('subscribersTbody');
+    if (!data || !data.length) { tbody.innerHTML = '<tr><td colspan="3"><div class="empty-state">No subscribers yet.</div></td></tr>'; return; }
+    tbody.innerHTML = data.map((s, i) => `
+        <tr>
+            <td class="td-muted">${i + 1}</td>
+            <td>${fmt(s.email)}</td>
+            <td class="td-muted">${fmtDateTime(s.subscribed_at)}</td>
+        </tr>
+    `).join('');
+}
+
+// ===== INIT =====
+async function init() {
+    await Promise.all([
+        loadOverview(),
+        loadRecentBookings(),
+        loadRecentMessages(),
+        loadAllBookings(),
+        loadAllMessages(),
+        loadSubscribers()
+    ]);
+}
+
+init();
+</script>
+</body>
+</html>

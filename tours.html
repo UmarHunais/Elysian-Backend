@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tours - Elysian Journeys</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-hero {
+            height: 60vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.8), rgba(10, 22, 40, 0.6)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2035') center/cover;
+        }
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+        .tour-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-medium);
+        }
+        .tour-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        .tour-image {
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        .tour-card:hover .tour-image img {
+            transform: scale(1.1);
+        }
+        .tour-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+        }
+        .difficulty-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 50px;
+        }
+        .difficulty-easy { color: #10b981; }
+        .difficulty-moderate { color: #f59e0b; }
+        .difficulty-challenging { color: #ef4444; }
+        .tour-info {
+            padding: 2rem;
+        }
+        .tour-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+        .tour-description {
+            color: var(--color-text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .tour-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+        .tour-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+        .tour-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tour-price {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+        .tour-price-label {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            font-weight: 400;
+        }
+        .tour-book-btn {
+            padding: 0.75rem 1.75rem;
+            background: var(--color-primary);
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all var(--transition-fast);
+        }
+        .tour-book-btn:hover {
+            background: var(--color-secondary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+        .rating-stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+        .star {
+            color: var(--color-secondary);
+            font-size: 1rem;
+        }
+        @media (max-width: 768px) {
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav scrolled" id="mainNav">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="index.html">ELYSIAN</a></div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="destinations.html" class="nav-link">Destinations</a>
+                <a href="tours.html" class="nav-link active">Tours</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="auth.html" class="nav-link">Login</a>
+                <a href="booking.html" class="nav-link nav-cta">Book Now</a>
+            </div>
+            <div class="nav-utilities">
+                <div class="currency-selector">
+                    <select id="currencySelect">
+                        <option value="USD">USD $</option>
+                        <option value="EUR">EUR €</option>
+                        <option value="GBP">GBP £</option>
+                        <option value="LKR">LKR ₨</option>
+                    </select>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <span class="section-subtitle">Curated Experiences</span>
+            <h1 class="section-title" style="color: white; margin-bottom: 0;">Tour Packages</h1>
+        </div>
+    </section>
+
+    <section style="padding: 6rem 0;">
+        <div class="container">
+            <div class="tours-grid" id="toursGrid">
+                <!-- Tours will be inserted by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>Exclusive Travel Insights</h3>
+                    <p>Subscribe to receive curated destination guides, special offers, and insider travel tips</p>
+                </div>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 class="footer-logo">ELYSIAN</h3>
+                    <p class="footer-tagline">Luxury travel beyond imagination</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="tours.html">Tours & Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li>123 Luxury Lane</li>
+                        <li>New York, NY 10001</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="supabase-config.js"></script>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="tours.js"></script>
+</body>
+</html>
