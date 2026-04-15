@@ -146,7 +146,6 @@
         // bcryptjs namespace from CDN
         const bcrypt = window.dcodeIO ? window.dcodeIO.bcrypt : null;
 
-
         // ===== TAB SWITCHER =====
         const urlParams = new URLSearchParams(window.location.search);
         const redirectParam = urlParams.get('redirect');
@@ -231,7 +230,6 @@
 
             setLoading('loginBtn', true);
             try {
-                // Fetch user from Supabase
                 const { data, error } = await supabaseClient
                     .from('users')
                     .select('id, email, password_hash, full_name, role')
@@ -244,7 +242,6 @@
                     return;
                 }
 
-                // Verify password with bcrypt (Sync version for browser library compatibility)
                 if (!bcrypt) {
                     showBanner('loginError', 'Security module failed to load. Please refresh.');
                     setLoading('loginBtn', false);
@@ -258,16 +255,13 @@
                     return;
                 }
 
-                // Store session
-                const session = {
+                localStorage.setItem('elysianSession', JSON.stringify({
                     userId: data.id,
                     email: data.email,
                     fullName: data.full_name,
                     role: data.role
-                };
-                localStorage.setItem('elysianSession', JSON.stringify(session));
+                }));
 
-                // Redirect
                 if (redirectParam) {
                     window.location.href = redirectParam;
                 } else if (data.role === 'admin') {
@@ -305,7 +299,6 @@
 
             setLoading('signupBtn', true);
             try {
-                // Hash password with bcrypt (Sync version for browser library)
                 if (!bcrypt) {
                     showBanner('signupError', 'Security module failed to load. Please refresh.');
                     setLoading('signupBtn', false);
@@ -334,7 +327,6 @@
                     return;
                 }
 
-                // Auto-login after signup
                 const { data: newUser } = await supabaseClient
                     .from('users')
                     .select('id, email, full_name, role')
@@ -347,8 +339,6 @@
                         email: newUser.email,
                         fullName: newUser.full_name,
                         role: newUser.role
-                    }));
-                }
                     }));
                 }
                 
